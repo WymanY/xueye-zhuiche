@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07090e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>雪夜追车</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #07090e; }
+    </style>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2307090e' width='32' height='32'/%3E%3Crect fill='%23f0c14a' x='7' y='5' width='18' height='22'/%3E%3Crect fill='%23141a22' x='9' y='8' width='14' height='6'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app" data-mode="title">
+      <canvas id="view"></canvas>
+      <div id="vignette"></div>
+      <div id="hurt"></div>
+      <div id="hp" hidden><span id="hp-fill"></span></div>
+      <button id="mute" type="button" aria-pressed="false" aria-label="关闭声音">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M3 10h3.2L11 6.2v11.6L6.2 14H3v-4zm10.2-2.4 1.4 1.4a3.5 3.5 0 0 1 0 5.9l-1.4 1.4a5.5 5.5 0 0 0 0-8.7zm2.8-2.5 1.4 1.4a7 7 0 0 1 0 10.9l-1.4 1.4a9 9 0 0 0 0-13.7z"
+          />
+          <path class="slash" fill="none" stroke="currentColor" stroke-width="2" d="M5 19 19 5" />
+        </svg>
+      </button>
+
+      <section id="title" class="overlay show">
+        <div class="sheet">
+          <p class="kicker">午夜 · 冰面</p>
+          <h1>雪夜追车</h1>
+          <p class="lede">油门焊死，只会越跑越快。左右甩尾，别跟墙和警车硬碰。</p>
+          <div class="zones" aria-hidden="true">
+            <div><b>左</b><span>按住左半屏</span></div>
+            <div><b>右</b><span>按住右半屏</span></div>
+          </div>
+          <p class="keys">键盘 A / D，或方向键 ← →</p>
+          <button id="start" type="button">开始驾驶</button>
+        </div>
+      </section>
+
+      <section id="over" class="overlay">
+        <div class="sheet">
+          <p class="kicker">电台中断</p>
+          <h1>追到了</h1>
+          <p class="time" id="stat-time">0:00.0</p>
+          <p class="time-label">存活时间</p>
+          <p class="lede" id="flavor"></p>
+          <ul class="statrow">
+            <li><b id="stat-cops">0</b><span>辆警车</span></li>
+            <li><b id="stat-hits">0</b><span>次重击</span></li>
+          </ul>
+          <button id="again" type="button">再跑一趟</button>
+        </div>
+      </section>
+
+      <p id="fail" class="fail" hidden>这个浏览器开不了图形。换一个新一点的试试。</p>
+    </div>
+    <noscript>需要启用 JavaScript 才能开车。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
